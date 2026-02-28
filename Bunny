@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ส่งพลังใจให้กระต่ายน้อยครับ 🐰</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&family=Itim&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffafcc;
+            --dark-pink: #ff8fab;
+            --soft-white: #fff0f3;
+            --accent-yellow: #ffea8a;
+        }
+
+        body {
+            background: var(--soft-white);
+            font-family: 'Kanit', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .bg-elements {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            animation: floatBackground 20s linear infinite;
+            opacity: 0.5;
+            filter: blur(1px);
+        }
+
+        @keyframes floatBackground {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 45px 35px;
+            border-radius: 50px;
+            box-shadow: 0 20px 50px rgba(255, 175, 204, 0.4);
+            max-width: 360px;
+            width: 85%;
+            border: 6px solid white;
+            position: relative;
+            z-index: 10;
+            animation: cardEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), floatingCard 4s ease-in-out infinite;
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: scale(0.8) translateY(50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes floatingCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 { 
+            color: #ff4d6d; 
+            font-family: 'Itim', cursive; 
+            font-size: 2.1rem; 
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+        }
+
+        p { color: #7a7a7a; font-size: 1.15rem; line-height: 1.6; margin-bottom: 30px; }
+
+        .btn-group { display: flex; flex-direction: column; gap: 15px; }
+
+        button {
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 35px;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 500;
+        }
+
+        .btn-yes { 
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white; 
+            box-shadow: 0 8px 20px rgba(255, 143, 171, 0.4);
+        }
+
+        .btn-yes:hover { transform: scale(1.08); box-shadow: 0 10px 25px rgba(255, 143, 171, 0.6); }
+
+        .btn-no { 
+            background-color: #fcfcfc; 
+            color: #bbb; 
+            border: 2px solid #eee;
+        }
+
+        .hidden { display: none; }
+        
+        .bunny { 
+            font-size: 4.5rem; 
+            display: block; 
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+
+        strong { color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-elements" id="bg-elements"></div>
+
+    <div class="card" id="step1">
+        <span class="bunny">🐰</span>
+        <h1>เหนื่อยมั้ย... มากมั้ย?</h1>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="goFinal()">ใช่</button>
+            <button class="btn-no" onclick="nextStep(2)">ไม่</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="step2">
+        <span class="bunny">🤨</span>
+        <h1>ไม่เหนื่อยจริงหรอ?</h1>
+        <p>แน่ใจนะว่าไม่เหนื่อยเลยจริงๆ อะ?</p>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="goFinal()">ใช่ (เริ่มเหนื่อยละ)</button>
+            <button class="btn-no" onclick="nextStep(3)">ไม่เหนื่อย!</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="step3">
+        <span class="bunny">🥹</span>
+        <h1>เหนื่อยเถอะน้าา</h1>
+        <p>กดเหนื่อยน้าา ตอบใช่เส้! <br>(พี่อยากให้กำลังจายย 555)</p>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="goFinal()">โอเคๆ ใช่ก็ได้!</button>
+            <button class="btn-yes" onclick="goFinal()">ใช่ (ยอมแล้วจ้า)</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="final">
+        <span class="bunny">🥕✨</span>
+        <h1>ฉู้ๆ นะคนเก่ง!</h1>
+        <p style="font-family: 'Itim', cursive; font-size: 1.3rem; color: #ff4d6d;">
+            เดี๋ยวก็ผ่านไปได้แล้วนะ<br>
+            ทนอีกนิสนะ จะได้พักเต็มที่แล้ว<br><br>
+            <strong>พี่คอยเป็นกำลังใจอยู่นะกระต่ายน้อย laptop รอน้องอยู่น้า 🥹</strong>
+        </p>
+        <div style="font-size: 3rem; animation: bounce 1s infinite;">🫶🏻✌🏻</div>
+    </div>
+
+    <script>
+        const bg = document.getElementById('bg-elements');
+        const emojis = ['🌸', '🌼', '✨', '☁️', '🐰', '🍓'];
+        for (let i = 0; i < 15; i++) {
+            const el = document.createElement('div');
+            el.className = 'flower';
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            el.style.animationDelay = (Math.random() * 10) + 's';
+            bg.appendChild(el);
+        }
+
+        function nextStep(step) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+        }
+
+        function goFinal() {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('final').classList.remove('hidden');
+            startHearts();
+        }
+
+        function startHearts() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = ['❤️', '💖', '🌸', '✨', '🎁'][Math.floor(Math.random() * 5)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.zIndex = '100';
+                    heart.style.transition = 'transform 4s cubic-bezier(.17,.67,.83,.67), opacity 4s';
+                    heart.style.pointerEvents = 'none';
+                    document.body.appendChild(heart);
+                    setTimeout(() => {
+                        heart.style.transform = `translateY(-115vh) rotate(${Math.random() * 720}deg)`;
+                        heart.style.opacity = '0';
+                    }, 100);
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 80);
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</body>
+</html>
